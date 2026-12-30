@@ -52,7 +52,7 @@ cd MarioProgressBar
 
 **Settings → Tools → Mario Progress Bar**
 
-Pick your character — Mario or Luigi:
+Pick your character: Mario, Luigi, or **Random**, which draws one of the two at the start of each task so the character changes from one progress bar to the next.
 
 ![PluginConfigurationPage](https://i.imgur.com/0o2t116.png)
 

@@ -5,11 +5,9 @@ import com.intellij.openapi.components.PersistentStateComponent;
 import com.intellij.openapi.components.State;
 import com.intellij.openapi.components.Storage;
 import com.intellij.util.xmlb.XmlSerializerUtil;
-import manjaro.mpb.MBCharacter;
+import manjaro.mpb.CharacterChoice;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import static manjaro.mpb.MBCharacter.MARIO;
 
 
 @State(
@@ -18,7 +16,8 @@ import static manjaro.mpb.MBCharacter.MARIO;
 )
 public class MarioProgressBarSettingsState implements PersistentStateComponent<MarioProgressBarSettingsState> {
 
-  public MBCharacter selectedCharacter = MARIO;
+  // Kept under the same option name so settings written by 1.9 (MARIO / LUIGI) still load.
+  public CharacterChoice selectedCharacter = CharacterChoice.MARIO;
 
   public static MarioProgressBarSettingsState getInstance() {
     return ApplicationManager.getApplication().getService(MarioProgressBarSettingsState.class);

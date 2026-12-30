@@ -37,19 +37,19 @@ public class MarioProgressBarConfigurable implements Configurable {
       return false;
     }
     MarioProgressBarSettingsState settings = MarioProgressBarSettingsState.getInstance();
-    return mySettingsComponent.getChosenCharacter() != settings.selectedCharacter;
+    return mySettingsComponent.getChosenChoice() != settings.selectedCharacter;
   }
 
   @Override
   public void apply() {
     MarioProgressBarSettingsState settings = MarioProgressBarSettingsState.getInstance();
-    settings.selectedCharacter = mySettingsComponent.getChosenCharacter();
+    settings.selectedCharacter = mySettingsComponent.getChosenChoice();
   }
 
   @Override
   public void reset() {
     MarioProgressBarSettingsState settings = MarioProgressBarSettingsState.getInstance();
-    mySettingsComponent.setChosenCharacter(settings.selectedCharacter);
+    mySettingsComponent.setChosenChoice(settings.selectedCharacter);
   }
 
   @Override

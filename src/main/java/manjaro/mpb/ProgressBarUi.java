@@ -28,6 +28,7 @@ import java.io.IOException;
 public class ProgressBarUi extends BasicProgressBarUI {
     private static final java.util.logging.Logger LOG =
             java.util.logging.Logger.getLogger(ProgressBarUi.class.getName());
+    private final CharacterPicker characterPicker = new CharacterPicker();
     BufferedImage bimage = null;
 
     public ProgressBarUi() {
@@ -184,7 +185,9 @@ public class ProgressBarUi extends BasicProgressBarUI {
         float fillHeight = Math.max(0, h - JBUIScale.scale(5f));
         g2.fill(new RoundRectangle2D.Float(2f * off, 2f * off, fillWidth, fillHeight, JBUIScale.scale(7f), JBUIScale.scale(7f)));
 
-        MarioProgressBarSettingsState.getInstance().selectedCharacter.getIcon().paintIcon(progressBar, g2, amountFull - JBUIScale.scale(5), -JBUIScale.scale(1));
+        MarioProgressBarSettingsState state = MarioProgressBarSettingsState.getInstance();
+        MBCharacter character = characterPicker.next(state.selectedCharacter, progressBar.getValue());
+        character.getIcon().paintIcon(progressBar, g2, amountFull - JBUIScale.scale(5), -JBUIScale.scale(1));
         g2.translate(0, -(c.getHeight() - h) / 2);
 
         if (progressBar.isStringPainted()) {
